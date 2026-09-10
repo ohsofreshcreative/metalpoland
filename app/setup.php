@@ -10,18 +10,21 @@ use Illuminate\Support\Facades\Vite;
 
 
 /**
- * Inject styles into the block editor.
- *
- * @return array
+ * Load styles in the block editor, including its content iframe.
  */
-add_filter('block_editor_settings_all', function ($settings) {
+add_action('enqueue_block_assets', function () {
+	if (! is_admin()) {
+		return;
+	}
+
 	$style = Vite::asset('resources/css/editor.css');
 
-	$settings['styles'][] = [
-		'css' => "@import url('{$style}')",
-	];
+	// Request plain CSS from Vite rather than its JavaScript CSS module.
+	if (Vite::isRunningHot()) {
+		$style = add_query_arg('direct', '', $style);
+	}
 
-	return $settings;
+	wp_enqueue_style('metalpoland-editor', $style, [], null);
 });
 
 /*--- ACF BLOCK EXPANDED EDITOR ---*/
@@ -38,6 +41,15 @@ add_filter('acf/register_block_type_args', function ($block) {
 	$block['auto_inline_editing'] = false;
 
 	return $block;
+});
+
+/**
+ * Load editor styles inside Classic Editor and ACF WYSIWYG iframes.
+ */
+add_filter('mce_css', function ($styles) {
+	$style = Vite::asset('resources/css/editor.css');
+
+	return $styles ? $styles . ',' . $style : $style;
 });
 
 /**
