@@ -1,20 +1,20 @@
 {
-  "_pagination-BXyqtpdK.js": {
-    "file": "assets/pagination-BXyqtpdK.js",
+  "_pagination-D8gyGEei.css": {
+    "file": "assets/pagination-D8gyGEei.css",
+    "src": "_pagination-D8gyGEei.css"
+  },
+  "_pagination-DTd6otDz.js": {
+    "file": "assets/pagination-DTd6otDz.js",
     "name": "pagination",
     "imports": [
-      "_swiper-DjMJsVvG.js"
+      "_swiper-D7pYVtyU.js"
     ],
     "css": [
       "assets/pagination-D8gyGEei.css"
     ]
   },
-  "_pagination-D8gyGEei.css": {
-    "file": "assets/pagination-D8gyGEei.css",
-    "src": "_pagination-D8gyGEei.css"
-  },
-  "_swiper-DjMJsVvG.js": {
-    "file": "assets/swiper-DjMJsVvG.js",
+  "_swiper-D7pYVtyU.js": {
+    "file": "assets/swiper-D7pYVtyU.js",
     "name": "swiper",
     "css": [
       "assets/swiper-HzbfsHSZ.css"
@@ -29,7 +29,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DANJQLif.css",
+    "file": "assets/app-DWpEzex-.css",
     "name": "app",
     "names": [
       "app.css"
@@ -46,13 +46,21 @@
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-Diy9Awgs.css",
+    "file": "assets/editor-CPYUIhhF.css",
     "name": "editor",
     "names": [
       "editor.css"
     ],
     "src": "resources/css/editor.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/header-rBwK-Qds.svg",
+      "assets/arrow-OOWHp0XE.svg",
+      "assets/bullet-Bp6Cf7tw.svg",
+      "assets/mask-BXXYRBkm.svg",
+      "assets/phone-DQc41dCe.svg",
+      "assets/mail-zgCYgftv.svg"
+    ]
   },
   "resources/images/arrow.svg": {
     "file": "assets/arrow-OOWHp0XE.svg",
@@ -79,7 +87,7 @@
     "src": "resources/images/phone.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-ClUK82Q2.js",
+    "file": "assets/app-BPmqq_Qa.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -92,42 +100,42 @@
     ]
   },
   "resources/js/blocks/carousel.js": {
-    "file": "assets/carousel-Vvh1vgDZ.js",
+    "file": "assets/carousel-C_HkZyUc.js",
     "name": "carousel",
     "src": "resources/js/blocks/carousel.js",
     "isDynamicEntry": true,
     "imports": [
-      "_swiper-DjMJsVvG.js",
-      "_pagination-BXyqtpdK.js"
+      "_pagination-DTd6otDz.js",
+      "_swiper-D7pYVtyU.js"
     ]
   },
   "resources/js/blocks/expertise.js": {
-    "file": "assets/expertise-B_GXhjnU.js",
+    "file": "assets/expertise-fE_CRVi_.js",
     "name": "expertise",
     "src": "resources/js/blocks/expertise.js",
     "isDynamicEntry": true,
     "imports": [
-      "_swiper-DjMJsVvG.js"
+      "_swiper-D7pYVtyU.js"
     ]
   },
   "resources/js/blocks/reviews.js": {
-    "file": "assets/reviews-DMTKN25s.js",
+    "file": "assets/reviews-BcECJY1G.js",
     "name": "reviews",
     "src": "resources/js/blocks/reviews.js",
     "isDynamicEntry": true,
     "imports": [
-      "_swiper-DjMJsVvG.js",
-      "_pagination-BXyqtpdK.js"
+      "_pagination-DTd6otDz.js",
+      "_swiper-D7pYVtyU.js"
     ]
   },
   "resources/js/blocks/slider.js": {
-    "file": "assets/slider-CAssFVtR.js",
+    "file": "assets/slider-Dcqjtav6.js",
     "name": "slider",
     "src": "resources/js/blocks/slider.js",
     "isDynamicEntry": true,
     "imports": [
-      "_swiper-DjMJsVvG.js",
-      "_pagination-BXyqtpdK.js"
+      "_pagination-DTd6otDz.js",
+      "_swiper-D7pYVtyU.js"
     ],
     "css": [
       "assets/slider-x1XGuNl0.css"
