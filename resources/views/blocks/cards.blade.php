@@ -16,10 +16,12 @@
 			<p data-gsap-element="text">{{ $g_cards['text'] }}</p>
 		</div>
 
+		@php($cardsCount = count($r_cards ?: []))
+		@php($cardsFour = $cardsCount <= 4 || $cardsCount % 4 === 0)
 		<div @class([
 			'grid grid-cols-1 md:grid-cols-2 gap-8 mt-10',
-			'lg:grid-cols-4' => count($r_cards ?: []) <= 4,
-			'lg:grid-cols-3' => count($r_cards ?: []) > 4,
+			'lg:grid-cols-4' => $cardsFour,
+			'lg:grid-cols-3' => ! $cardsFour,
 		])>
 			@foreach ($r_cards as $item)
 			<div data-gsap-element="card" class="__card relative bg-bg p-8 overflow-hidden">
