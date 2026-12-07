@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-wysiwyg')
+@else
 <!--- wysiwyg -->
 
 <section
@@ -30,3 +33,4 @@
 	</div>
 
 </section>
+@endif

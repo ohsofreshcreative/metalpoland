@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-table')
+@else
 <!--- table --->
 <section
 	data-gsap-anim="section"
@@ -8,18 +11,110 @@
 	$background => filled($background) && $background !== 'none',
 	])>
 	<div class="__wrapper c-main">
+		@if(!empty($g_table['header']) || !empty($g_table['text']))
 		<div class="flex flex-col items-start md:flex-row md:justify-between md:items-center gap-8 mb-10">
+			@if(!empty($g_table['header']))
 			<h2 data-gsap-element="header" class="text-h3 custom_header">
 				{{ $g_table['header'] }}
 			</h2>
+			@endif
 			@if(!empty($g_table['text']))
 			<div data-gsap-element="text" class="">
 				{!! $g_table['text'] !!}
 			</div>
 			@endif
 		</div>
+		@endif
 		<div class="table-expand-wrapper relative pb-6">
 			<div class="table-scroll-container overflow-hidden overflow-x-auto bg-white shadow-sm relative max-h-[360px] transition-all duration-500">
+				@if($layout === 'drawn')
+				<table class="w-full min-w-[960px] border-collapse text-left">
+					<thead class="bg-lighter">
+						<tr class="border-b border-secondary-100">
+							<th rowspan="2" class="px-4 py-2 font-normal align-middle">PN</th>
+							<th rowspan="2" class="px-4 py-2 font-normal align-middle">{{ $standard }}</th>
+							<th rowspan="2" class="px-4 py-2 font-normal align-middle">Stan / Temper</th>
+							<th colspan="3" class="px-4 py-3 font-normal text-center">Średnica / Diameter</th>
+							<th colspan="3" class="px-4 py-3 font-normal text-center">Szerokość rozwarcia klucza / Wrench opening</th>
+						</tr>
+						<tr class="border-b border-secondary-100">
+							@for($i = 0; $i < 2; $i++)
+							<th class="px-4 py-2 font-normal">od / from</th>
+							<th class="px-4 py-2 font-normal">powyżej / over</th>
+							<th class="px-4 py-2 font-normal">do włącznie / to inclusive</th>
+							@endfor
+						</tr>
+					</thead>
+					<tbody>
+						@foreach ($r_table_drawn as $row)
+						<tr @class(['border-b border-gray-100', 'bg-bg' => $row['stripe']])>
+							@if($row['rowspan'] > 0)
+							<td rowspan="{{ $row['rowspan'] }}" class="px-4 py-2 align-middle">{{ $row['pn'] }}</td>
+							<td rowspan="{{ $row['rowspan'] }}" class="px-4 py-2 align-middle">{{ $row['standard'] }}</td>
+							@endif
+							<td class="px-4 py-2">{{ $row['temper'] }}</td>
+							@foreach (['d', 'w'] as $p)
+							@if(blank($row[$p . '_over']) && blank($row[$p . '_to']))
+							<td colspan="3" class="px-4 py-2 text-center">{{ $row[$p . '_from'] }}</td>
+							@else
+							<td class="px-4 py-2">{{ $row[$p . '_from'] }}</td>
+							<td class="px-4 py-2">{{ $row[$p . '_over'] }}</td>
+							<td class="px-4 py-2">{{ $row[$p . '_to'] }}</td>
+							@endif
+							@endforeach
+						</tr>
+						@endforeach
+					</tbody>
+				</table>
+				@elseif($layout === 'rolled')
+				<table class="w-full min-w-[768px] border-collapse text-left">
+					<thead class="bg-lighter">
+						<tr class="border-b border-secondary-100">
+							<th class="px-4 py-2 font-normal">PN</th>
+							<th class="px-4 py-2 font-normal">{{ $standard }}</th>
+							<th class="px-4 py-2 font-normal">Stan / Temper</th>
+							<th class="px-4 py-2 font-normal">Grubość nominalna / Nominal thickness [mm]</th>
+							<th class="px-4 py-2 font-normal">Wielkość ziarna / Grain size [mm]</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach ($r_table_rolled as $row)
+						<tr @class(['border-b border-gray-100', 'bg-bg' => $row['stripe']])>
+							@if($row['rowspan'] > 0)
+							<td rowspan="{{ $row['rowspan'] }}" class="px-4 py-2 align-middle">{{ $row['pn'] }}</td>
+							<td rowspan="{{ $row['rowspan'] }}" class="px-4 py-2 align-middle">{{ $row['standard'] }}</td>
+							@endif
+							<td class="px-4 py-2">{{ $row['temper'] }}</td>
+							<td class="px-4 py-2">{{ $row['thickness'] }}</td>
+							<td class="px-4 py-2">{{ $row['grain'] }}</td>
+						</tr>
+						@endforeach
+					</tbody>
+				</table>
+				@elseif($layout === 'custom')
+				<table class="w-full min-w-[960px] border-collapse text-left">
+					@if($custom_head)
+					<thead class="bg-lighter">
+						@foreach ($custom_head as $row)
+						<tr class="border-b border-secondary-100">
+							@foreach ($row['cells'] as $cell)
+							<th @if($cell['colspan'] > 1) colspan="{{ $cell['colspan'] }}" @endif @if($cell['rowspan'] > 1) rowspan="{{ $cell['rowspan'] }}" @endif @class(['px-4 py-2 font-normal align-middle border-x border-secondary-100', 'text-center' => $cell['center']])>{{ $cell['text'] }}</th>
+							@endforeach
+						</tr>
+						@endforeach
+					</thead>
+					@endif
+					<tbody>
+						@foreach ($custom_body as $row)
+						<tr @class(['border-b border-gray-100', 'bg-bg' => $row['stripe'], 'bg-lighter font-bold' => $row['section']])>
+							@foreach ($row['cells'] as $cell)
+							<td @if($cell['colspan'] > 1) colspan="{{ $cell['colspan'] }}" @endif @if($cell['rowspan'] > 1) rowspan="{{ $cell['rowspan'] }}" @endif @class(['px-4 py-2 align-middle', 'text-center' => $cell['center']])>{{ $cell['text'] }}</td>
+							@endforeach
+						</tr>
+						@endforeach
+					</tbody>
+				</table>
+				@else
 				<div class="min-w-[768px]">
 					<div class="grid grid-cols-5 text-center bg-lighter border-b border-secondary-100">
 						<div class="py-3"></div>
@@ -46,6 +141,7 @@
 						@endforeach
 					</div>
 				</div>
+				@endif
 			</div>
 			<div class="table-fade-overlay absolute bottom-6 left-0 right-0 h-16  z-10 transition-opacity duration-300"></div>
 			<div class="absolute bottom-[-14px] left-1/2 -translate-x-1/2 z-20 flex justify-center w-full">
@@ -57,6 +153,9 @@
 				</button>
 			</div>
 		</div>
+		@if($layout === 'custom' && !empty($custom_note))
+		<p class="mt-8 text-sm opacity-80">{!! $custom_note !!}</p>
+		@endif
 	</div>
 </section>
 <script>
@@ -83,3 +182,4 @@
 		});
 	});
 </script>
+@endif

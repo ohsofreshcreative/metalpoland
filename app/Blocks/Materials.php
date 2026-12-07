@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use Log1x\AcfComposer\Block;
 use StoutLogic\AcfBuilder\FieldsBuilder;
+use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 
 class Materials extends Block
@@ -28,15 +29,6 @@ class Materials extends Block
 
         $materials
             ->setLocation('block', '==', 'acf/materials')
-            ->addText('block-title', [
-                'label' => 'Tytuł bloku',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Materiały - Lista',
-                'open' => true,
-                'multi_expand' => true,
-            ])
             /*--- FIELDS ---*/
             ->addTab('Treść', ['placement' => 'top'])
             ->addGroup('materials_settings', ['label' => ''])
@@ -110,18 +102,7 @@ class Materials extends Block
             ])
             ->addSelect('background', [
                 'label' => 'Kolor tła',
-                'choices' => [
-                    'none' => 'Brak (domyślne)',
-                    'section-white' => 'Białe',
-                    'section-light' => 'Jasne',
-                    'section-gray' => 'Szare',
-                    'section-brand' => 'Marki',
-                    'section-gradient' => 'Gradient',
-                    'section-dark' => 'Ciemne',
-                    'section-soft-blue' => 'Jasnoniebieskie (#F4F9FF)',
-                    'section-lighter-grad' => 'Gradient Pionowy (Lighter)',
-                    'section-light-horizontal' => 'Gradient Poziomy',
-                ],
+                'choices' => SectionBackgrounds::choices(),
                 'default_value' => 'none',
                 'ui' => 0,
                 'allow_null' => 0,

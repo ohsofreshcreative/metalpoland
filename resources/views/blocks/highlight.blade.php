@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-highlight')
+@else
 <!-- highlight -->
 <section
 	data-gsap-anim="section"
@@ -15,3 +18,4 @@
 		</div>
 	</div>
 </section>
+@endif

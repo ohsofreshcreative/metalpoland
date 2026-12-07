@@ -1,7 +1,8 @@
 .b-table {
 	.table-fade-overlay {
 		background: linear-gradient(180deg,
-				#ffffff 0%,
-				rgba(255, 255, 255, 0) 100%);
+				rgba(255, 255, 255, 0) 0%,
+				#ffffff 100%);
+		pointer-events: none;
 	}
 }

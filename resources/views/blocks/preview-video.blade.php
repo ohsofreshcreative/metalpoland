@@ -1,0 +1,18 @@
+<!--- video preview --->
+
+<div class="acf-preview" @if(!empty($nomt)) data-acf-nomt @endif>
+	<div class="acf-preview__meta">
+		<div class="acf-preview__heading">
+			<div class="acf-preview__title">Wideo</div>
+			<span class="acf-preview__slug">acf/video</span>
+		</div>
+		@include('partials.block-preview-settings')
+	</div>
+	<div class="acf-preview__content">
+		@include('partials.block-preview-intro', ['preview' => [
+			'header' => $g_video['header'] ?? null,
+			'subheader' => !empty($g_video['video']) && is_string($g_video['video']) ? basename($g_video['video']) : null,
+			'flip' => $flip ?? false,
+		]])
+	</div>
+</div>

@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-specification')
+@else
 <!--- specification --->
 <section
 	data-gsap-anim="section"
@@ -37,3 +40,4 @@
 		</div>
 	</div>
 </section>
+@endif

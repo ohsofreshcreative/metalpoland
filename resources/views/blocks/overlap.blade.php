@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-overlap')
+@else
 <!--- overlap --->
 
 <section
@@ -43,3 +46,4 @@
 		</div>
 	</div>
 </section>
+@endif

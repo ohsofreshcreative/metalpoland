@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-steps')
+@else
 <!--- steps -->
 <section
 	data-gsap-anim="section"
@@ -50,3 +53,4 @@
 
 	</div>
 </section>
+@endif

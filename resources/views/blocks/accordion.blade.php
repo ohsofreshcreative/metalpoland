@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-accordion')
+@else
 <!-- accordion -->
 
 <section
@@ -40,3 +43,4 @@
 		</div>
 	</div>
 </section>
+@endif

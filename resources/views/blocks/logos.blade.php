@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-logos')
+@else
 
 @php
 $sectionClass = '';
@@ -48,3 +51,4 @@ $sectionClass .= ' ' . $background;
     </div>
     @endif
 </section>
+@endif

@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use Log1x\AcfComposer\Block;
 use StoutLogic\AcfBuilder\FieldsBuilder;
+use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 
 class Cta extends Block
@@ -17,7 +18,7 @@ class Cta extends Block
     public $mode = 'edit';
     public $supports = [
         'align' => false,
-        'mode' => false,
+        'mode' => true,
         'jsx' => true,
         'anchor' => true,
         'customClassName' => true,
@@ -29,15 +30,6 @@ class Cta extends Block
 
         $cta
             ->setLocation('block', '==', 'acf/cta')
-            ->addText('block-title', [
-                'label' => 'Tytuł lokalny',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Wezwanie do działania',
-                'open' => false,
-                'multi_expand' => true,
-            ])
 
             /*--- KARTA 1: INFORMACJE ---*/
             ->addTab('Informacja', ['placement' => 'top'])
@@ -86,15 +78,7 @@ class Cta extends Block
             ])
             ->addSelect('background', [
                 'label' => 'Kolor tła',
-                'choices' => [
-                    'none' => 'Brak (domyślne)',
-                    'section-white' => 'Białe',
-                    'section-light' => 'Jasne',
-                    'section-gray' => 'Szare',
-                    'section-brand' => 'Marki',
-                    'section-gradient' => 'Gradient',
-                    'section-dark' => 'Ciemne',
-                ],
+                'choices' => SectionBackgrounds::choices(),
                 'default_value' => 'none',
                 'allow_null' => 0,
             ]);
@@ -109,7 +93,6 @@ class Cta extends Block
             'cta'        => get_field('g_cta_options', 'option') ?: [],
 
             // Ustawienia pobierane lokalnie z danego bloku:
-            'block_title'   => get_field('block-title'),
             'section_id'    => get_field('section_id'),
             'section_class' => get_field('section_class'),
 

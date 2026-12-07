@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-proces')
+@else
 <!--- proces --->
 
 <section
@@ -46,3 +49,4 @@
 	</div>
 
 </section>
+@endif

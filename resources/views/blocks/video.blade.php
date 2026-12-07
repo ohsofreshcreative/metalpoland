@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-video')
+@else
 <!--- video -->
 
 <section
@@ -52,3 +55,4 @@
 });
 
 </script>
+@endif

@@ -10,10 +10,16 @@ use Illuminate\Support\Facades\Vite;
 
 
 /**
- * Load styles in the block editor, including its content iframe.
+ * Load theme styles only inside the block editor's content iframe.
  */
 add_action('enqueue_block_assets', function () {
-	if (! is_admin()) {
+	if (! is_admin() || ! get_current_screen()?->is_block_editor()) {
+		return;
+	}
+
+	// Core sets this flag to false while collecting assets for the iframe.
+	// Skip the parent editor document so app.css cannot style the admin UI.
+	if (wp_should_load_block_editor_scripts_and_styles()) {
 		return;
 	}
 
@@ -47,6 +53,13 @@ add_filter('acf/register_block_type_args', function ($block) {
  * Load editor styles inside Classic Editor and ACF WYSIWYG iframes.
  */
 add_filter('mce_css', function ($styles) {
+	if (get_current_screen()?->is_block_editor()) {
+		$path = 'resources/css/wysiwyg-editor.css';
+		$style = add_query_arg('ver', filemtime(get_theme_file_path($path)), get_theme_file_uri($path));
+
+		return $styles ? $styles . ',' . $style : $style;
+	}
+
 	$style = Vite::asset('resources/css/editor.css');
 
 	return $styles ? $styles . ',' . $style : $style;

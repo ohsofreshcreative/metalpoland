@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-faq')
+@else
 <!--- faq --->
 
 <section
@@ -39,3 +42,4 @@
 	</div>
 
 </section>
+@endif

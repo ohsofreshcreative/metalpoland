@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-expertise')
+@else
 <!-- expertise  -->
 <section
 	data-gsap-anim="section"
@@ -68,3 +71,5 @@
 	</div>
 </section>
 
+
+@endif

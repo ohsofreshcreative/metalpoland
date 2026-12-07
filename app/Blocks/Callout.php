@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use Log1x\AcfComposer\Block;
 use StoutLogic\AcfBuilder\FieldsBuilder;
+use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 
 class Callout extends Block
@@ -31,16 +32,7 @@ class Callout extends Block
         $callout
             ->setLocation('block', '==', 'acf/callout')
 
-            ->addText('block-title', [
-                'label' => 'Tytuł',
-                'required' => 0,
-            ])
 
-            ->addAccordion('accordion1', [
-                'label' => 'Treść CTA',
-                'open' => false,
-                'multi_expand' => true,
-            ])
 
             /*--- TREŚĆ BLOKU ---*/
             ->addTab('Elementy', [
@@ -127,15 +119,7 @@ class Callout extends Block
 
             ->addSelect('background', [
                 'label' => 'Kolor tła',
-                'choices' => [
-                    'none' => 'Brak (domyślne)',
-                    'section-white' => 'Białe',
-                    'section-light' => 'Jasne',
-                    'section-gray' => 'Szare',
-                    'section-brand' => 'Marki',
-                    'section-gradient' => 'Gradient',
-                    'section-dark' => 'Ciemne',
-                ],
+                'choices' => SectionBackgrounds::choices(),
                 'default_value' => 'none',
                 'allow_null' => 0,
             ]);

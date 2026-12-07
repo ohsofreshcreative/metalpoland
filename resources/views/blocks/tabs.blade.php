@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-tabs')
+@else
 @php
 // --- Budowanie klas sekcji ---
 $sectionClass = '';
@@ -87,3 +90,4 @@ $grouped_tabs[$tabName][] = $item;
 		@endif
 	</div>
 </section>
+@endif

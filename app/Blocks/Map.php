@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use Log1x\AcfComposer\Block;
 use StoutLogic\AcfBuilder\FieldsBuilder;
+use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 
 class Map extends Block
@@ -29,15 +30,6 @@ class Map extends Block
 
         $map
             ->setLocation('block', '==', 'acf/map')
-            ->addText('block-title', [
-                'label' => 'Tytuł bloku',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Treść mapy',
-                'open' => false,
-                'multi_expand' => true,
-            ])
             /*--- GROUP ---*/
             ->addTab('Elementy', ['placement' => 'top'])
             ->addGroup('g_map', ['label' => ''])
@@ -84,18 +76,7 @@ class Map extends Block
             ])
             ->addSelect('background', [
                 'label' => 'Kolor tła',
-                'choices' => [
-                    'none' => 'Brak (domyślne)',
-                    'section-white' => 'Białe',
-                    'section-light' => 'Jasne',
-                    'section-gray' => 'Szare',
-                    'section-brand' => 'Marki',
-                    'section-gradient' => 'Gradient',
-                    'section-dark' => 'Ciemne',
-                    'section-soft-blue' => 'Jasnoniebieskie (#F4F9FF)',
-                    'section-lighter-grad' => 'Gradient Pionowy (Lighter)',
-                    'section-light-horizontal' => 'Gradient Poziomy',
-                ],
+                'choices' => SectionBackgrounds::choices(),
                 'default_value' => 'none',
                 'allow_null' => 0,
             ]);

@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-banner')
+@else
 <!-- banner -->
 
 <section
@@ -68,3 +71,4 @@
 		<rect x="529" width="748.119" height="748.119" transform="rotate(45 529 0)" fill="var(--material-color, #2185C7)"></rect>
 	</svg>
 </div>
+@endif

@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-callout')
+@else
 <section
 	data-gsap-anim="section"
 	@if(!empty($section_id)) id="{{ $section_id }}" @endif
@@ -63,3 +66,4 @@
 		src="/wp-content/uploads/2026/07/line.svg"
 		alt="" />
 </section>
+@endif

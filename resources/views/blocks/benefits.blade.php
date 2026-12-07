@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-benefits')
+@else
 <!--- benefits -->
 
 <section
@@ -51,3 +54,4 @@
 		@endif
 	</div>
 </section>
+@endif

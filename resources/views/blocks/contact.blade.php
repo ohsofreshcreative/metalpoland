@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-contact')
+@else
 <!--- contact --->
 <section
 	data-gsap-anim="section"
@@ -39,3 +42,4 @@
 	<div class="absolute left-[45px] bottom-[-845px] w-[1034px] h-[1034px] rounded-full opacity-50 bg-brand blur-[175px]"></div>
 	<img class="absolute bottom-0 left-0 lg:w-46 md:w-32 w-18" src="/wp-content/uploads/2026/06/bottom-left-shape.svg" />
 </section>
+@endif

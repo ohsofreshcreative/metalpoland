@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-reviews')
+@else
 <!--- reviews -->
 
 <section
@@ -82,3 +85,4 @@
 		</div>
 	</div>
 </section>
+@endif

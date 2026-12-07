@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-certificates')
+@else
 <!--- certificates -->
 <section
 	data-gsap-anim="section"
@@ -77,3 +80,4 @@
 	<img class="absolute bottom-0 left-0 w-18 h-18 md:w-26 md:h-26 lg:w-42 lg:h-42" src="/wp-content/uploads/2026/06/bottom-left-shape.svg" />
 	<img class="absolute top-0 right-0 w-18 h-18 md:w-26 md:h-26 lg:w-42 lg:h-42 rotate-180" src="/wp-content/uploads/2026/06/bottom-left-shape.svg" />
 </section>
+@endif

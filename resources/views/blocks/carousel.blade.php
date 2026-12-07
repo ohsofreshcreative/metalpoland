@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-carousel')
+@else
 @php
 $sectionClass = '';
 $sectionClass .= $flip ? ' order-flip' : '';
@@ -121,3 +124,4 @@ $sectionClass .= ' ' . $background;
 		src="/wp-content/uploads/2026/02/logo-bg.svg"
 		alt="" />
 </section>
+@endif

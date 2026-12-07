@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use Log1x\AcfComposer\Block;
 use StoutLogic\AcfBuilder\FieldsBuilder;
+use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 
 class Benefits extends Block
@@ -29,15 +30,6 @@ class Benefits extends Block
 
         $benefits
             ->setLocation('block', '==', 'acf/benefits')
-            ->addText('block-title', [
-                'label' => 'Tytuł',
-                'required' => 0,
-            ])
-            ->addAccordion('accordion1', [
-                'label' => 'Tekst oraz zdjęcie',
-                'open' => false,
-                'multi_expand' => true,
-            ])
             /*--- GROUP ---*/
             ->addTab('Elementy', ['placement' => 'top'])
             ->addGroup('g_benefits', ['label' => ''])
@@ -118,15 +110,7 @@ class Benefits extends Block
             ])
             ->addSelect('background', [
                 'label' => 'Kolor tła',
-                'choices' => [
-                    'none' => 'Brak (domyślne)',
-                    'section-white' => 'Białe',
-                    'section-light' => 'Jasne',
-                    'section-gray' => 'Szare',
-                    'section-brand' => 'Marki',
-                    'section-gradient' => 'Gradient',
-                    'section-dark' => 'Ciemne',
-                ],
+                'choices' => SectionBackgrounds::choices(),
                 'default_value' => 'none',
                 'ui' => 0,
                 'allow_null' => 0,

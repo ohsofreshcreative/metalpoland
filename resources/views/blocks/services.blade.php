@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-services')
+@else
 @php
 $links = $g_services['links'] ?? [];
 $isText = !empty($g_services['links_as_text']) || !empty($links_as_text);
@@ -73,3 +76,4 @@ $isText = !empty($g_services['links_as_text']) || !empty($links_as_text);
 		</div>
 	</div>
 </section>
+@endif

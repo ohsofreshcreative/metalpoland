@@ -1,3 +1,6 @@
+@if ($block->preview)
+    @include('blocks.preview-cards')
+@else
 <!--- cards --->
 <section
 	data-gsap-anim="section"
@@ -13,7 +16,11 @@
 			<p data-gsap-element="text">{{ $g_cards['text'] }}</p>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mt-10">
+		<div @class([
+			'grid grid-cols-1 md:grid-cols-2 gap-8 mt-10',
+			'lg:grid-cols-4' => count($r_cards ?: []) <= 4,
+			'lg:grid-cols-3' => count($r_cards ?: []) > 4,
+		])>
 			@foreach ($r_cards as $item)
 			<div data-gsap-element="card" class="__card relative bg-bg p-8 overflow-hidden">
 				<div class="absolute -top-6 -right-6 w-12 h-12 rotate-45 pointer-events-none" style="
@@ -33,3 +40,4 @@
 		</div>
 	</div>
 </section>
+@endif
