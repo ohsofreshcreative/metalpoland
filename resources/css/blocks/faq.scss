@@ -5,76 +5,102 @@
 		z-index: -1 !important;
 	}
 
-	.tabs-wrapper {}
-
-	.tabs-wrapper:last-child {
-		border-bottom: none;
-	}
-
 	.tabs {
+		position: relative;
 		width: 100%;
 		overflow: hidden;
-		margin-bottom: 16px !important;
+		transition: border-color 0.3s ease;
+
+		/* akcent marki z lewej przy otwartym pytaniu */
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0;
+			bottom: 0;
+			width: 4px;
+			background-color: var(--color-brand);
+			transform: scaleY(0);
+			transform-origin: top;
+			transition: transform 0.3s ease;
+		}
 	}
 
 	.tabs-label {
-		padding: 16px 16px;
-		margin-bottom: 0px !important;
+		padding: 20px 24px;
+		margin-bottom: 0 !important;
 		cursor: pointer;
-		color: var(--body);
+
+		.__num,
+		.__question {
+			font-family: var(--header);
+		}
 
 		.__arrow {
 			transition: transform 0.3s ease-in-out;
 		}
-	}
 
-	.tabs-label:hover {}
+		&:hover .__icon {
+			background-color: var(--color-brand);
+		}
+	}
 
 	.tabs-content {
 		max-height: 0;
-		-webkit-transition: all 0.3s;
 		transition: all 0.3s;
 		padding: 0 24px;
 		overflow: hidden;
+		color: var(--color-body);
 
 		strong {
 			display: block;
 			padding-top: 24px;
 			padding-bottom: 8px;
 		}
-	}
 
-	.tabs-content p {
-		margin: 0;
-		margin-bottom: 16px;
-		color: var(--body);
-		font-size: 14px;
-		display: inline-block;
-	}
+		p {
+			margin: 0 0 16px;
+		}
 
-	.tabs-content p:last-child {
-		margin-bottom: 0;
-	}
+		p:last-child {
+			margin-bottom: 0;
+		}
 
-	.tabs-content ul {
-		list-style-type: disc;
-		padding-left: 16px;
-	}
-
-	input:checked {
-		border: 1px solid var(--primary);
-	}
-
-	input:checked+.tabs-label .__arrow {
-		transform: rotate(180deg);
+		ul {
+			list-style-type: disc;
+			padding-left: 16px;
+		}
 	}
 
 	.tabs:has(input:checked) {
-		padding-bottom: 0px;
+		border-color: var(--color-brand);
+
+		&::before {
+			transform: scaleY(1);
+		}
 	}
 
-	input:checked~.tabs-content {
+	input:checked + .tabs-label {
+		.__icon {
+			background-color: var(--color-brand);
+		}
+
+		.__arrow {
+			transform: rotate(180deg);
+		}
+	}
+
+	input:checked ~ .tabs-content {
 		max-height: 1200px;
-		padding: 0 24px 24px 24px;
+		padding: 0 24px 24px;
+	}
+
+	@media (min-width: 768px) {
+		/* treść wyrównana do pytania (za numerem) */
+		.tabs-content,
+		input:checked ~ .tabs-content {
+			padding-left: calc(24px + 2ch + 24px);
+			padding-right: calc(24px + 40px + 24px);
+		}
 	}
 }

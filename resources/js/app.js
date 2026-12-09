@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-slider')) import('./blocks/slider');
   if (document.querySelector('.b-carousel')) import('./blocks/carousel');
    if (document.querySelector('.b-expertise')) import('./blocks/expertise');
+  if (document.querySelector('.b-calculator')) import('./blocks/calculator');
 });
 
 /*--- NOT USED ---*/
