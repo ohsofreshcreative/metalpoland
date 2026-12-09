@@ -992,7 +992,8 @@ input[type='tel']:focus,
 input[type='email']:focus,
 textarea:focus {
 	width: 100%;
-	border: 1px solid var(--border-s);
+	border-color: var(--color-brand);
+	box-shadow: 0 0 0 3px rgb(var(--brand) / 0.2);
 	outline: none;
 	transition: all 0.2s ease-out;
 }
