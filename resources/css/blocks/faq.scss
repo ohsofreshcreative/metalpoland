@@ -5,52 +5,45 @@
 		z-index: -1 !important;
 	}
 
-	.tabs {
-		position: relative;
-		width: 100%;
-		overflow: hidden;
-		transition: border-color 0.3s ease;
-
-		/* akcent marki z lewej przy otwartym pytaniu */
-		&::before {
-			content: '';
-			position: absolute;
-			left: 0;
-			top: 0;
-			bottom: 0;
-			width: 4px;
-			background-color: var(--color-brand);
-			transform: scaleY(0);
-			transform-origin: top;
-			transition: transform 0.3s ease;
-		}
-	}
-
 	.tabs-label {
-		padding: 20px 24px;
+		padding: 20px 0;
 		margin-bottom: 0 !important;
 		cursor: pointer;
 
-		.__num,
 		.__question {
+			display: flex;
+			align-items: baseline;
+			gap: 16px;
 			font-family: var(--header);
+			font-weight: 600;
+			transition: color 0.2s ease;
+
+			/* romb marki – jak w nagłówkach i listach na stronie */
+			&::before {
+				content: '';
+				flex: 0 0 8px;
+				width: 8px;
+				height: 8px;
+				background: url('@images/bullet.svg') no-repeat center / contain;
+				transform: translateY(-2px);
+			}
 		}
 
 		.__arrow {
 			transition: transform 0.3s ease-in-out;
 		}
 
-		&:hover .__icon {
-			background-color: var(--color-brand);
+		&:hover .__question {
+			color: var(--color-brand);
 		}
 	}
 
 	.tabs-content {
 		max-height: 0;
-		transition: all 0.3s;
-		padding: 0 24px;
 		overflow: hidden;
+		padding: 0 0 0 24px;
 		color: var(--color-body);
+		transition: all 0.3s;
 
 		strong {
 			display: block;
@@ -72,17 +65,9 @@
 		}
 	}
 
-	.tabs:has(input:checked) {
-		border-color: var(--color-brand);
-
-		&::before {
-			transform: scaleY(1);
-		}
-	}
-
 	input:checked + .tabs-label {
-		.__icon {
-			background-color: var(--color-brand);
+		.__question {
+			color: var(--color-brand);
 		}
 
 		.__arrow {
@@ -92,15 +77,12 @@
 
 	input:checked ~ .tabs-content {
 		max-height: 1200px;
-		padding: 0 24px 24px;
+		padding-bottom: 24px;
 	}
 
 	@media (min-width: 768px) {
-		/* treść wyrównana do pytania (za numerem) */
-		.tabs-content,
-		input:checked ~ .tabs-content {
-			padding-left: calc(24px + 2ch + 24px);
-			padding-right: calc(24px + 40px + 24px);
+		.tabs-content {
+			padding-right: 48px;
 		}
 	}
 }

@@ -38,22 +38,17 @@
 		<div @class(['grid grid-cols-1 gap-10', 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' => !empty($g_faq['image'])])>
 			@if (!empty($g_faq['image']))
 			<div data-gsap-element="img" class="__img">
-				<img class="w-full h-full object-cover rounded-[4px]" src="{{ $g_faq['image']['url'] }}" alt="{{ $g_faq['image']['alt'] ?? '' }}">
+				<img class="w-full h-full object-cover" src="{{ $g_faq['image']['url'] }}" alt="{{ $g_faq['image']['alt'] ?? '' }}">
 			</div>
 			@endif
 
-			<div data-gsap-element="tabs" class="tabs-wrapper flex flex-col gap-4">
+			<div data-gsap-element="tabs" class="tabs-wrapper border-t border-secondary-100">
 				@foreach ((array) $r_faq as $item)
-				<div class="tabs bg-white rounded-[4px] border border-secondary-100 shadow-sm">
+				<div class="tabs border-b border-secondary-100">
 					<input class="tab-check" type="checkbox" id="{{ $faqId }}-{{ $loop->index }}">
 					<label class="tabs-label flex items-center justify-between gap-6" for="{{ $faqId }}-{{ $loop->index }}">
-						<span class="flex items-center gap-4 md:gap-6">
-							<span class="__num font-bold text-brand shrink-0">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-							<span class="__question font-semibold text-base md:text-lg text-black">{{ $item['title'] }}</span>
-						</span>
-						<span class="__icon flex items-center justify-center w-10 h-10 shrink-0 rounded-[4px] bg-primary text-white transition-colors">
-							<x-icon.arrow-up class="__arrow w-3 h-4" />
-						</span>
+						<span class="__question text-base md:text-lg text-black">{{ $item['title'] }}</span>
+						<x-icon.arrow-up class="__arrow w-3 h-4 shrink-0 text-brand" />
 					</label>
 					<div class="tabs-content">
 						{!! $item['txt'] !!}
